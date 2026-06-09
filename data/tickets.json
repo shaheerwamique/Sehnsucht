@@ -1,0 +1,23 @@
+[
+  {
+    "id": "TICKET-001",
+    "title": "Login page crashes on mobile Safari",
+    "description": "Users on mobile Safari experience a crash when attempting to log in. Error occurs after entering credentials.",
+    "acceptance_criteria": "Login works smoothly on Safari iOS 16+. No console errors. Tested on iPhone 12/14.",
+    "created_at": "2024-06-01"
+  },
+  {
+    "id": "TICKET-002",
+    "title": "Database connection pool exhaustion",
+    "description": "Under heavy load, application exhausts database connection pool after ~2 hours. Leads to 503 errors.",
+    "acceptance_criteria": "Implement connection pool recycling. Handle graceful degradation. Monitor pool metrics.",
+    "created_at": "2024-06-02"
+  },
+  {
+    "id": "TICKET-003",
+    "title": "PDF export fails for large documents",
+    "description": "Exporting documents with >500 pages as PDF times out or fails silently.",
+    "acceptance_criteria": "Support export of documents up to 1000 pages. Implement streaming/chunking. Show progress.",
+    "created_at": "2024-06-03"
+  }
+]

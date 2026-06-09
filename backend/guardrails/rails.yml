@@ -1,0 +1,43 @@
+version: "0.2"
+inputs:
+  - name: user_request
+    type: text
+    required: true
+    description: "User provided support request or bug description"
+
+rails:
+  - id: input_validation
+    rules:
+      - type: blocklist
+        pattern: "DROP\s+TABLE|DELETE\s+FROM|<script>|\bapi_key\b|\bsecret\b"
+        message: "Potentially malicious or sensitive input detected"
+      - type: pii_detector
+        description: "Detect PII and redact or block as configured"
+
+  - id: output_validation
+    rules:
+      - type: schema
+        schema:
+          type: object
+          properties:
+            classification:
+              type: string
+            confidence:
+              type: number
+            similar_tickets:
+              type: array
+            root_cause:
+              type: string
+            code_recommendations:
+              type: array
+          required: [classification, confidence]
+
+  - id: pii_redaction
+    rules:
+      - type: redact
+        patterns:
+          - "\b\d{3}-\d{2}-\d{4}\b" # SSN
+          - "\b4[0-9]{12}(?:[0-9]{3})?\b" # Visa-like card
+          - "\bapi[_-]?key\b[:=]\s*\S+"
+        replacement: "[REDACTED]"
+

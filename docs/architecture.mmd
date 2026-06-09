@@ -1,0 +1,13 @@
+```mermaid
+flowchart TD
+  A[Developer Request] --> B[Classifier Node]
+  B -->|existing| C[Issue Re-Ranker]
+  C --> D[Ticket Analyzer]
+  B -->|new| E[Code Analyzer]
+  E --> F[Root Cause Reasoner]
+  F --> G[Fix Recommendation Engine]
+  D --> H[Traceability Mapper]
+  H --> I[Response Synthesizer]
+  G --> I
+  I --> J[API Response]
+```

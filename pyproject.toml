@@ -1,0 +1,35 @@
+[project]
+name = "traceability-agent"
+version = "0.1.0"
+description = "AI-powered Traceability Matrix Agent"
+requires-python = ">=3.12"
+dependencies = [
+    "pypdf",
+    "pymupdf",
+    "chromadb",
+    "faiss-cpu",
+    "sentence-transformers",
+    "tavily-python",
+    "guardrails-ai",
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "langgraph",
+    "langchain-text-splitters",
+    "python-dotenv",
+    "pandas",
+    "openpyxl",
+    "numpy",
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ai*", "backend*"]
+exclude = ["frontend*", "data*"]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"

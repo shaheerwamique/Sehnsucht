@@ -1,0 +1,26 @@
+[
+  {
+    "test_case_id": "TC-001",
+    "name": "Login with valid credentials",
+    "component": "auth",
+    "steps": "1. Navigate to login page. 2. Enter valid email. 3. Enter valid password. 4. Click login button.",
+    "expected_results": "User redirected to dashboard. Session token stored in localStorage. No console errors.",
+    "linked_ticket_ids": "TICKET-001"
+  },
+  {
+    "test_case_id": "TC-002",
+    "name": "Test database pool resilience",
+    "component": "database",
+    "steps": "1. Load test with 100 concurrent connections. 2. Monitor pool metrics. 3. Verify graceful handling after pool exhaustion.",
+    "expected_results": "No 503 errors. Pool recovers within 5 seconds. Metrics logged correctly.",
+    "linked_ticket_ids": "TICKET-002"
+  },
+  {
+    "test_case_id": "TC-003",
+    "name": "Export 500+ page PDF",
+    "component": "export",
+    "steps": "1. Create document with 500 pages. 2. Initiate PDF export. 3. Monitor progress. 4. Verify output.",
+    "expected_results": "Export completes in <30s. Progress shown to user. PDF valid and complete.",
+    "linked_ticket_ids": "TICKET-003"
+  }
+]

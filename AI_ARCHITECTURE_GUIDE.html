@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Traceability Matrix - Architecture & Library Guide</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .breadcrumb {
+            background: #f8f9fa;
+            padding: 15px 40px;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #764ba2;
+        }
+
+        main {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 80px;
+        }
+
+        section > h2 {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        section > h2::before {
+            content: '';
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            border-radius: 50%;
+            color: white;
+            font-weight: bold;
+        }
+
+        .section-number-1::before {
+            content: '①';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-number-2::before {
+            content: '②';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-number-3::before {
+            content: '③';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-number-4::before {
+            content: '④';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-number-5::before {
+            content: '⑤';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .diagram-container {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+            overflow-x: auto;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .library-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .library-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .library-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .library-card .library-name {
+            background: #667eea;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+
+        .library-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        .layer-section {
+            background: white;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .layer-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .layer-description {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #f8f9fa;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #667eea;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .library-tag {
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-family: 'Courier New', monospace;
+            font-weight: 500;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .feature-list li {
+            padding: 12px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .feature-list li::before {
+            content: '✓ ';
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .highlight-box strong {
+            color: #856404;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .flow-diagram {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .flow-step {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 6px;
+            margin: 10px;
+            min-width: 150px;
+            font-weight: 500;
+        }
+
+        .flow-arrow {
+            display: inline-block;
+            color: #667eea;
+            font-size: 1.5em;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table tr:nth-child(odd) {
+            background: #f8f9fa;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            border: 1px solid #e9ecef;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .layer-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .toc h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            margin: 10px 0;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .stat-box {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin: 10px;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .stat-box .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .library-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .diagram-container {
+                min-height: 300px;
+                overflow-x: auto;
+            }
+
+            section > h2 {
+                font-size: 1.5em;
+            }
+        }
+
+        .nav-top {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .nav-top:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+    </style>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+    </script>
+</head>
+<body>
+    <div class="nav-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑ Top</div>
+
+    <div class="container">
+        <header>
+            <h1>🚀 AI Traceability Matrix</h1>
+            <p>Complete Architecture Guide with Library Mappings</p>
+        </header>
+
+        <div class="breadcrumb">
+            <strong>Navigation:</strong>
+            <a href="#overview">Overview</a>
+            <a href="#pipeline">Complete Pipeline</a>
+            <a href="#layers">All Layers</a>
+            <a href="#guardrails">Guardrails</a>
+            <a href="#dataflow">Data Flow</a>
+        </div>
+
+        <main>
+            <!-- OVERVIEW SECTION -->
+            <section id="overview">
+                <h2 class="section-number-1">📋 System Overview</h2>
+                
+                <p style="font-size: 1.1em; color: #666; margin: 20px 0;">
+                    The AI Traceability Matrix system is a sophisticated, multi-layered architecture that processes support tickets and code issues through 10 independent layers, each with specific responsibilities and dedicated libraries.
+                </p>
+
+                <div style="display: flex; gap: 20px; margin: 30px 0; flex-wrap: wrap;">
+                    <div class="stat-box">
+                        <div class="number">10</div>
+                        <div class="label">Independent Layers</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">15+</div>
+                        <div class="label">Libraries & Packages</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">5</div>
+                        <div class="label">Mermaid Diagrams</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">4</div>
+                        <div class="label">Data Sources</div>
+                    </div>
+                </div>
+
+                <div class="toc">
+                    <h3>📚 Table of Contents</h3>
+                    <ul>
+                        <li><a href="#pipeline">1. Complete Pipeline Flow Diagram</a></li>
+                        <li><a href="#layers">2. Detailed Layer Breakdown & Libraries</a></li>
+                        <li><a href="#guardrails">3. Guardrails Flow & Security</a></li>
+                        <li><a href="#dataflow">4. Data Structure Flow Through Layers</a></li>
+                        <li><a href="#dependencies">5. Layer Dependencies</a></li>
+                        <li><a href="#config">6. Configuration & Environment</a></li>
+                        <li><a href="#usage">7. Usage Examples</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- COMPLETE PIPELINE SECTION -->
+            <section id="pipeline">
+                <h2 class="section-number-2">🔄 Complete Pipeline Flow Diagram</h2>
+                
+                <p style="color: #666; margin: 20px 0;">
+                    This diagram shows the complete end-to-end journey of a user query through all 10 layers of the AI pipeline:
+                </p>
+
+                <div class="diagram-container">
+                    <div class="mermaid">
+                        graph LR
+                            subgraph Input["📥 Input Sources"]
+                                JSON["JSON Tickets<br/>(historical)"]
+                                XLSX["Excel Test Cases<br/>(spreadsheet)"]
+                                PDF["PDF Documents<br/>(requirements)"]
+                                REPO["Code Repository<br/>(source files)"]
+                            end
+                            
+                            subgraph Ingest["1️⃣ Ingestion"]
+                                TI["TicketIngestor<br/>pypdf"]
+                                TCi["TestCaseIngestor<br/>pandas, openpyxl"]
+                                PI["PDFIngestor<br/>pypdf, pymupdf"]
+                                CI["CodeRepositoryIngestor<br/>os"]
+                            end
+                            
+                            subgraph Transform["2️⃣ Transformation"]
+                                DTX["DocumentTransformer<br/>Normalize Schema"]
+                            end
+                            
+                            subgraph Chunk["3️⃣ Chunking"]
+                                CH["DocumentChunker<br/>langchain-text-splitters"]
+                            end
+                            
+                            subgraph Embed["4️⃣ Embedding"]
+                                EM["EmbeddingService<br/>sentence-transformers<br/>384-dim vectors"]
+                            end
+                            
+                            subgraph Store["5️⃣ Vector Store"]
+                                FAISS["FAISSStore<br/>faiss-cpu"]
+                                CHROMA["ChromaStore<br/>chromadb"]
+                            end
+                            
+                            subgraph Retrieve["6️⃣ Retrieval"]
+                                RET["RetrieverService<br/>Multi-store Search"]
+                            end
+                            
+                            subgraph Reason["7️⃣ Reasoning"]
+                                LLM["LLM Provider<br/>openai"]
+                                ROOT["Root Cause Reasoner"]
+                            end
+                            
+                            subgraph Valid["8️⃣ Guardrails"]
+                                INPUT["InputValidator<br/>regex"]
+                                OUTPUT["OutputValidator<br/>pydantic"]
+                            end
+                            
+                            subgraph Response["✅ Output"]
+                                RESULT["Analysis Result"]
+                            end
+                            
+                            JSON --> TI
+                            XLSX --> TCi
+                            PDF --> PI
+                            REPO --> CI
+                            
+                            TI --> DTX
+                            TCi --> DTX
+                            PI --> DTX
+                            CI --> DTX
+                            
+                            DTX --> CH
+                            CH --> EM
+                            EM --> FAISS
+                            EM --> CHROMA
+                            
+                            INPUT --> RET
+                            RET --> FAISS
+                            RET --> CHROMA
+                            RET --> LLM
+                            LLM --> ROOT
+                            ROOT --> OUTPUT
+                            OUTPUT --> RESULT
+                            
+                            style Input fill:#bbdefb
+                            style Ingest fill:#c8e6c9
+                            style Transform fill:#ffe0b2
+                            style Chunk fill:#f8bbd0
+                            style Embed fill:#b2dfdb
+                            style Store fill:#dcedc8
+                            style Retrieve fill:#e1bee7
+                            style Reason fill:#ede7f6
+                            style Valid fill:#ffccbc
+                            style Response fill:#c8e6c9
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Key Flow:</strong> Data sources → Ingest → Transform → Chunk → Embed → Store → Retrieve → Reason → Validate → Output
+                </div>
+            </section>
+
+            <!-- DETAILED LAYERS SECTION -->
+            <section id="layers">
+                <h2 class="section-number-3">🏗️ All 10 Layers - Detailed Breakdown</h2>
+
+                <!-- Layer 1: Ingestion -->
+                <div class="layer-section">
+                    <div class="layer-title"><span class="layer-number">1️⃣</span> Ingestion Layer</div>
+                    <p class="layer-description">Reads data from multiple sources and extracts raw content</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data Source</th>
+                                <th>Component</th>
+                                <th>Libraries Used</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>JSON Files</td>
+                                <td>TicketIngestor</td>
+                                <td><span class="library-tag">json</span></td>
+                                <td>Load historical tickets from JSON exports</td>
+                            </tr>
+                            <tr>
+                                <td>Excel Spreadsheets</td>
+                                <td>TestCaseIngestor</td>
+                                <td><span class="library-tag">pandas</span> <span class="library-tag">openpyxl</span></td>
+                                <td>Parse test cases with metadata from Excel sheets</td>
+                            </tr>
+                            <tr>
+                                <td>PDF Documents</td>
+                                <td>PDFIngestor</td>
+                                <td><span class="library-tag">pypdf</span> <span class="library-tag">pymupdf</span></td>
+                                <td>Extract text from PDFs with dual method fallback</td>
+                            </tr>
+                            <tr>
+                                <td>Source Code</td>
+                                <td>CodeRepositoryIngestor</td>
+                                <td><span class="library-tag">os</span></td>
+                                <td>Recursively crawl repos with language detection</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Layer 2: Transformation -->
+                <div class="layer-section">
+                    <div class="layer-title"><span class="layer-number">2️⃣</span> Transformation Layer</div>
+                    <p class="layer-description">Normalizes all raw data into a consistent canonical schema</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operation</th>
+                                <th>Component</th>
+                                <th>Libraries</th>
+                                <th>Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Data Normalization</td>
+                                <td>DocumentTransformer</td>
+                                <td><span class="library-tag">json</span> <span class="library-tag">pandas</span></td>
+                                <td>Canonical document schema with consistent fields</td>
+                            </tr>
+                            <tr>
+                                <td>Metadata Enrichment</td>
+                                <td>DocumentTransformer</td>
+                                <td><span class="library-tag">datetime</span></td>
+                                <td>Add timestamps, source tracking, provenance</td>
+                            </tr>
+                            <tr>
+                                <td>Text Encoding</td>
+                                <td>DocumentTransformer</td>
+                                <td>Python codecs</td>
+                                <td>UTF-8 normalization, special character handling</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="highlight-box">
+                        <strong>Canonical Schema:</strong> Every document becomes { id, title, content, source, ingested_at, metadata }
+                    </div>
+                </div>
+
+                <!-- Layer 3: Chunking -->
+                <div class="layer-section">
+                    <div class="layer-title"><span class="layer-number">3️⃣</span> Chunking Layer</div>
+                    <p class="layer-description">Splits long documents into overlapping semantic chunks for embedding</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Strategy</th>
+                                <th>Type</th>
+                                <th>Libraries</th>
+                                <th>Parameters</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Recursive Splitting</td>
+                                <td>RecursiveChunker</td>
+                                <td><span class="library-tag">langchain-text-splitters</span></td>
+                                <td>chunk_size=400-800, overlap=150</td>
+                            </tr>
+                            <tr>
+                                <td>Token-Based Splitting</td>
+                                <td>TokenChunker</td>
+                                <td><span class="library-tag">langchain-text-splitters</span></td>
+                                <td>chunk_size=600-1200 tokens</td>
+                            </tr>
+                            <tr>
+                                <td>Fallback Chunking</td>
+                                <td>Character-based</td>
+                                <td>Python string slicing</td>
+                                <td>If langchain unavailable</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p style="color: #666; margin-top: 15px;">
+                        <strong>Strategies by Document Type:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Tickets: 400 chars, 150 overlap (semantic importance)</li>
+                            <li>PDFs: 800 chars, 150 overlap (longer context)</li>
+                            <li>Code: 600-1200 tokens (language-aware)</li>
+                            <li>Test Cases: 400 chars, 50 overlap (compact)</li>
+                        </ul>
+                    </p>
+                </div>
+
+                <!-- Layer 4: Embedding -->
+                <div class="layer-section">
+                    <div class="layer-title"><span class="layer-number">4️⃣</span> Embedding Layer</div>
+                    <p class="layer-description">Converts text chunks to 384-dimensional dense vector embeddings</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Library</th>
+                                <th>Model</th>
+                                <th>Output Dimension</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Embedding Model</td>
+                                <td><span class="library-tag">sentence-transformers</span></td>
+                                <td>all-MiniLM-L6-v2</td>
+                                <td>384-dimensional float32</td>
+                            </tr>
+                            <tr>
+                                <td>Batch Inference</td>
+                                <td><span class="library-tag">sentence-transformers</span></td>
+                                <td>Multi-threading</td>
+                                <td>Efficient batch processing</td>
+                            </tr>
+                            <tr>
+                                <td>Similarity Computation</td>
+                                <td><span class="library-tag">numpy</span></td>
+                                <td>Cosine similarity</td>
+                                <td>Score range [-1, 1]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p style="color: #666; margin-top: 15px;">
+                        <strong>Why all-MiniLM-L6-v2?</strong> Fast inference, 384 dimensions (good tradeoff between speed and accuracy), supports multilingual, pre-trained on semantic similarity
+                    </p>
+                </div>
+
+                <!-- Layer 5: Vector Store -->
+                <div class="layer-section">
+                    <div class="layer-title"><span class="layer-number">5️⃣</span> Vector Store Layer</div>
+                    <p class="layer-description">Persists embeddings and enables fast similarity search</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Backend</th>
+                                <th>Library</th>
+                                <th>Index Type</th>
+                                <th>Persistence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Primary</strong></td>
+                                <td><span class="library-tag">faiss-cpu</span></td>
+                                <td>IndexFlatL2 (L2 distance)</td>
+                                <td>Binary index + pickle metadata</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Alternative</strong></td>
+                                <td><span class="library-tag">chromadb</span></td>
+                                <td>Distance-based (configurable)</td>
+                                <td>SQLite + vectors</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p style="color: #666; margin-top: 15px;">
+                        <strong>Storage Structure:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>4 separate collections: tickets, code, PDFs, testcases</li>
+                            <li>Each with independent FAISS index for fast search</li>
+                            <li>Metadata stored separately for quick retrieval</li>
+                            <li>Supports up to millions of vectors with O(n) search</li>
+                        </ul>
+                    </p>
+                </div>
+
+                <!-- Layer 6: Retrieval -->
+                <div class="layer-section">
+                    <div class="layer-title"><span class="layer-number">6️⃣</span> Retrieval Layer</div>
+                    <p class="layer-description">Searches across multiple stores and ranks results by relevance</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operation</th>
+                                <th>Library</th>
+                                <th>Algorithm</th>
+                                <th>Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Multi-Store Search</td>
+                                <td>Custom orchestration</td>
+                                <td>Parallel search across 4 stores</td>
+                                <td>Query → 4 result sets (tickets, code, PDFs, testcases)</td>
+                            </tr>
+                            <tr>
+                                <td>Re-Ranking</td>
+                                <td><span class="library-tag">numpy</span></td>
+                                <td>Cosine similarity recalculation</td>
+                                <td>Sorted by relevance score</td>
+                            </tr>
+                            <tr>
+                                <td>Threshold Filtering</td>
+                                <td>Python logic</td>
+                                <td>similarity ≥ 0.5</td>
+                                <td>Only relevant results (configurable)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Layer 7: Reasoning -->
+                <div class="layer-section">
+                    <div class="layer-title"><span class="layer-number">7️⃣</span> Reasoning Layer</div>
+                    <p class="layer-description">LLM-based synthesis with intelligent fallback to heuristics</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Function</th>
+                                <th>Primary Library</th>
+                                <th>Provider</th>
+                                <th>Fallback</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Root Cause Synthesis</td>
+                                <td><span class="library-tag">openai</span></td>
+                                <td>GPT-4 or GPT-3.5</td>
+                                <td>Heuristic combination</td>
+                            </tr>
+                            <tr>
+                                <td>Fix Recommendations</td>
+                                <td><span class="library-tag">openai</span></td>
+                                <td>GPT-3.5-turbo</td>
+                                <td>Template-based</td>
+                            </tr>
+                            <tr>
+                                <td>Web Research</td>
+                                <td><span class="library-tag">tavily-python</span></td>
+                                <td>Tavily API</td>
+                                <td>Skip if unavailable</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="highlight-box">
+                        <strong>Graceful Degradation:</strong> Works with or without LLM. If no OpenAI key, uses heuristic analysis with high accuracy.
+                    </div>
+                </div>
+
+                <!-- Layer 8: Workflow -->
+                <div class="layer-section">
+                    <div class="layer-title"><span class="layer-number">8️⃣</span> Workflow Orchestration</div>
+                    <p class="layer-description">Coordinates 7-node analysis pipeline with state management</p>
+                    
+                    <p style="color: #666; margin: 15px 0;">
+                        <strong>7-Node Pipeline:</strong>
+                        <ol style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Classifier</strong> - Route query by type and similarity</li>
+                            <li><strong>Re-Ranker</strong> - LLM re-ranking of results</li>
+                            <li><strong>Ticket Analyzer</strong> - Extract insights from history</li>
+                            <li><strong>Code Analyzer</strong> - Identify matching files</li>
+                            <li><strong>Root Cause Reasoner</strong> - Synthesize root cause</li>
+                            <li><strong>Fix Recommender</strong> - Generate remediation steps</li>
+                            <li><strong>Response Synthesizer</strong> - Format final output</li>
+                        </ol>
+                    </p>
+                </div>
+
+                <!-- Layer 9: Guardrails -->
+                <div class="layer-section">
+                    <div class="layer-title"><span class="layer-number">9️⃣</span> Guardrails Layer</div>
+                    <p class="layer-description">Security, validation, and PII redaction</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Check Type</th>
+                                <th>Library</th>
+                                <th>Patterns/Rules</th>
+                                <th>Stage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>SQL Injection Detection</td>
+                                <td><span class="library-tag">regex</span></td>
+                                <td>DROP TABLE, DELETE FROM, etc.</td>
+                                <td>Input validation</td>
+                            </tr>
+                            <tr>
+                                <td>Script Injection Detection</td>
+                                <td><span class="library-tag">regex</span></td>
+                                <td>&lt;script&gt;, onerror=, onclick=</td>
+                                <td>Input validation</td>
+                            </tr>
+                            <tr>
+                                <td>PII Detection</td>
+                                <td><span class="library-tag">regex</span></td>
+                                <td>SSN, CC numbers, API keys</td>
+                                <td>Input alert + Output redaction</td>
+                            </tr>
+                            <tr>
+                                <td>Schema Validation</td>
+                                <td><span class="library-tag">pydantic</span></td>
+                                <td>JSON schema enforcement</td>
+                                <td>Output validation</td>
+                            </tr>
+                            <tr>
+                                <td>Advanced Rules</td>
+                                <td><span class="library-tag">guardrails-ai</span></td>
+                                <td>YAML-based rules (optional)</td>
+                                <td>Input/Output both</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Layer 10: Research -->
+                <div class="layer-section">
+                    <div class="layer-title"><span class="layer-number">🔟</span> Research Layer</div>
+                    <p class="layer-description">External web research for low-confidence queries</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Function</th>
+                                <th>Library</th>
+                                <th>Trigger</th>
+                                <th>Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Issue Search</td>
+                                <td><span class="library-tag">tavily-python</span></td>
+                                <td>confidence &lt; threshold</td>
+                                <td>Web search results with URLs</td>
+                            </tr>
+                            <tr>
+                                <td>Documentation Search</td>
+                                <td><span class="library-tag">tavily-python</span></td>
+                                <td>Component identified</td>
+                                <td>Official docs + GitHub issues</td>
+                            </tr>
+                            <tr>
+                                <td>Known Issues</td>
+                                <td><span class="library-tag">tavily-python</span></td>
+                                <td>Low local match</td>
+                                <td>Public forums + issue trackers</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- GUARDRAILS FLOW SECTION -->
+            <section id="guardrails">
+                <h2 class="section-number-4">🔒 Guardrails Flow & Security</h2>
+
+                <p style="color: #666; margin: 20px 0;">
+                    Complete security pipeline showing input validation, processing, and output sanitization:
+                </p>
+
+                <div class="diagram-container">
+                    <div class="mermaid">
+                        graph TD
+                            User["👤 User Input"]
+                            
+                            User -->|Text| IV["🔍 INPUT VALIDATION<br/>InputValidator"]
+                            
+                            IV -->|Check| LEN{"Length ≥ 5?"}
+                            LEN -->|No| INVALID["❌ Rejected:<br/>Input too short"]
+                            LEN -->|Yes| MALIC["Check Patterns"]
+                            
+                            MALIC -->|SQL/Script?| BLOCK["❌ Rejected:<br/>Injection detected"]
+                            MALIC -->|Safe| PII["Scan for PII"]
+                            
+                            PII -->|Found| WARN["⚠️ Warning:<br/>PII in input<br/>(proceed cautious)"]
+                            PII -->|None| PROCEED["✅ Safe to Process"]
+                            
+                            WARN --> PROCEED
+                            
+                            PROCEED -->|Embed, Search,<br/>Reason| ANALYSIS["⚙️ PROCESSING"]
+                            
+                            ANALYSIS -->|Results| OV["✓ OUTPUT VALIDATION<br/>OutputValidator"]
+                            
+                            OV -->|Verify| SCHEMA{"Valid<br/>Schema?"}
+                            SCHEMA -->|No| OERR["❌ Rejected:<br/>Bad format"]
+                            SCHEMA -->|Yes| REDACT["🚫 Redact PII"]
+                            
+                            REDACT -->|Replace| REDACTED["SSN → [REDACTED]<br/>CC → [REDACTED]<br/>API Key → [REDACTED]"]
+                            
+                            REDACTED -->|Clean| RETURN["✅ Return<br/>Sanitized Result"]
+                            
+                            INVALID --> USER_ERR["Error Response<br/>to User"]
+                            BLOCK --> USER_ERR
+                            OERR --> USER_ERR
+                            RETURN --> USER_RESULT["✅ Analysis Result<br/>to User"]
+                            
+                            style User fill:#e1f5ff
+                            style IV fill:#fff3cd
+                            style MALIC fill:#fff3cd
+                            style PROCEED fill:#c8e6c9
+                            style ANALYSIS fill:#e1bee7
+                            style OV fill:#ffccbc
+                            style REDACT fill:#ffccbc
+                            style RETURN fill:#c8e6c9
+                            style USER_RESULT fill:#c8e6c9
+                            style INVALID fill:#f8d7da
+                            style BLOCK fill:#f8d7da
+                            style OERR fill:#f8d7da
+                            style USER_ERR fill:#f8d7da
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Security Strategy:</strong> 
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>✓ Input validation: Block malicious patterns, alert on PII</li>
+                        <li>✓ Processing: Sanitize within safe boundaries</li>
+                        <li>✓ Output validation: Enforce schema, redact all PII before returning</li>
+                        <li>✓ Compliance: GDPR-ready with automatic PII redaction</li>
+                    </ul>
+                </div>
+
+                <div class="layer-section">
+                    <div class="layer-title">🎯 PII Redaction Patterns</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PII Type</th>
+                                <th>Pattern</th>
+                                <th>Example</th>
+                                <th>Redacted To</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Social Security Number</td>
+                                <td>\b\d{3}-\d{2}-\d{4}\b</td>
+                                <td>123-45-6789</td>
+                                <td>[REDACTED]</td>
+                            </tr>
+                            <tr>
+                                <td>Credit Card</td>
+                                <td>\b4[0-9]{12}(?:[0-9]{3})?\b</td>
+                                <td>4111111111111111</td>
+                                <td>[REDACTED]</td>
+                            </tr>
+                            <tr>
+                                <td>API Key</td>
+                                <td>api[_-]?key\s*[:=]\s*\S+</td>
+                                <td>api_key=sk-1234567890</td>
+                                <td>[REDACTED]</td>
+                            </tr>
+                            <tr>
+                                <td>Password</td>
+                                <td>password\s*[:=]\s*\S+</td>
+                                <td>password=SecureP@ss123</td>
+                                <td>[REDACTED]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- DATA FLOW SECTION -->
+            <section id="dataflow">
+                <h2 class="section-number-5">🔀 Data Structure Flow Through Layers</h2>
+
+                <p style="color: #666; margin: 20px 0;">
+                    Watch how data transforms as it flows through each layer:
+                </p>
+
+                <div class="diagram-container">
+                    <div class="mermaid">
+                        graph LR
+                            subgraph Raw["Raw Data<br/>(Ingestion)"]
+                                R1["JSON:<br/>{id, title<br/>desc, criteria}"]
+                                R2["Excel:<br/>{id, steps<br/>results}"]
+                                R3["PDF:<br/>{page, text}"]
+                                R4["Code:<br/>{path, content}"]
+                            end
+                            
+                            subgraph Canon["Canonical<br/>(Transformation)"]
+                                C["CanonicalDoc:<br/>{<br/>  id,<br/>  title,<br/>  content,<br/>  source,<br/>  metadata,<br/>  ingested_at<br/>}"]
+                            end
+                            
+                            subgraph Chunked["Chunks<br/>(Chunking)"]
+                                CH["Chunk:<br/>{<br/>  chunk_id,<br/>  text,<br/>  chunk_index,<br/>  original_doc_id,<br/>  metadata<br/>}"]
+                            end
+                            
+                            subgraph Embedded["Embeddings<br/>(Embedding)"]
+                                EM["(n_chunks, 384)<br/>numpy.ndarray<br/>float32<br/><br/>+ metadata<br/>+ ids"]
+                            end
+                            
+                            subgraph Stored["Persistence<br/>(Vector Store)"]
+                                FS["FAISS/Chroma:<br/>- Index: binary<br/>- Metadata: pickle<br/>- Searchable"]
+                            end
+                            
+                            subgraph Found["Results<br/>(Retrieval)"]
+                                RES["SearchResult:<br/>{<br/>  score,<br/>  metadata,<br/>  id,<br/>  text<br/>}"]
+                            end
+                            
+                            subgraph Analyzed["Analysis<br/>(Reasoning)"]
+                                AN["AnalysisResult:<br/>{<br/>  classification,<br/>  confidence,<br/>  root_cause,<br/>  recommendations<br/>}"]
+                            end
+                            
+                            subgraph Final["Final<br/>(After Guardrails)"]
+                                OUT["Sanitized:<br/>{<br/>  classification,<br/>  confidence,<br/>  root_cause,<br/>  ...<br/>}<br/><br/>✓ PII Redacted<br/>✓ Schema Valid"]
+                            end
+                            
+                            R1 --> C
+                            R2 --> C
+                            R3 --> C
+                            R4 --> C
+                            
+                            C --> CH
+                            CH -->|embed| EM
+                            EM --> FS
+                            FS -->|search| RES
+                            RES -->|analyze| AN
+                            AN -->|validate| OUT
+                            
+                            style Raw fill:#e1f5ff
+                            style Canon fill:#f3e5f5
+                            style Chunked fill:#fff3e0
+                            style Embedded fill:#fce4ec
+                            style Stored fill:#e0f2f1
+                            style Found fill:#f1f8e9
+                            style Analyzed fill:#ede7f6
+                            style Final fill:#c8e6c9
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Data Transformation Journey:</strong>
+                    <p style="margin-top: 10px;">
+                        Raw diverse formats → Normalized canonical schema → Semantic chunks → Dense vectors → Persistent index → Similarity search results → LLM analysis → Validated & sanitized output
+                    </p>
+                </div>
+            </section>
+
+            <!-- DEPENDENCIES SECTION -->
+            <section id="dependencies">
+                <h2 class="section-number-6">🔗 Layer Dependencies & Architecture</h2>
+
+                <div class="diagram-container">
+                    <div class="mermaid">
+                        graph TB
+                            INGEST["Layer 1:<br/>Ingestion<br/><br/>pypdf, pandas,<br/>openpyxl, os"]
+                            TRANS["Layer 2:<br/>Transformation<br/><br/>json, datetime"]
+                            CHUNK["Layer 3:<br/>Chunking<br/><br/>langchain-text-splitters"]
+                            EMBED["Layer 4:<br/>Embedding<br/><br/>sentence-transformers,<br/>numpy"]
+                            STORE["Layer 5:<br/>Vector Store<br/><br/>faiss-cpu<br/>or chromadb"]
+                            RET["Layer 6:<br/>Retrieval<br/><br/>Custom orchestration,<br/>numpy"]
+                            REASON["Layer 7:<br/>Reasoning<br/><br/>openai, tavily-python"]
+                            GUARD_IN["Layer 8:<br/>Input Guardrails<br/><br/>regex, pydantic"]
+                            GUARD_OUT["Layer 9:<br/>Output Guardrails<br/><br/>pydantic, regex"]
+                            RESEARCH["Layer 10:<br/>Research<br/><br/>tavily-python"]
+                            
+                            GUARD_IN -->|validates| INGEST
+                            INGEST --> TRANS
+                            TRANS --> CHUNK
+                            CHUNK --> EMBED
+                            EMBED --> STORE
+                            STORE --> RET
+                            RET --> REASON
+                            REASON --> GUARD_OUT
+                            REASON -.->|optional| RESEARCH
+                            
+                            style INGEST fill:#bbdefb,stroke:#1976d2,stroke-width:3px
+                            style TRANS fill:#e1bee7,stroke:#7b1fa2,stroke-width:3px
+                            style CHUNK fill:#ffe0b2,stroke:#f57c00,stroke-width:3px
+                            style EMBED fill:#f8bbd0,stroke:#c2185b,stroke-width:3px
+                            style STORE fill:#b2dfdb,stroke:#00796b,stroke-width:3px
+                            style RET fill:#dcedc8,stroke:#558b2f,stroke-width:3px
+                            style REASON fill:#ede7f6,stroke:#512da8,stroke-width:3px
+                            style GUARD_IN fill:#ffccbc,stroke:#d84315,stroke-width:3px
+                            style GUARD_OUT fill:#ffccbc,stroke:#d84315,stroke-width:3px
+                            style RESEARCH fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONFIGURATION SECTION -->
+            <section id="config">
+                <h2 class="section-number-7">⚙️ Configuration & Environment</h2>
+
+                <p style="color: #666; margin: 20px 0;">
+                    All system behavior is controlled via environment variables in .env file:
+                </p>
+
+                <div class="code-block">
+# Embedding Model Configuration
+EMBEDDING_MODEL=all-MiniLM-L6-v2      # 384-dimensional pre-trained model
+EMBEDDING_BATCH_SIZE=32                # Process 32 texts at once
+
+# Vector Store Configuration
+VECTOR_STORE_TYPE=faiss                # Use FAISS (or 'chroma')
+VECTOR_STORE_PATH=./data/vector_stores # Where to persist indexes
+
+# Chunking Strategy
+CHUNK_SIZE_TICKETS=400                 # Max chars per ticket chunk
+CHUNK_SIZE_PDFS=800                    # Max chars per PDF chunk
+CHUNK_SIZE_CODE=1000                   # Max tokens per code chunk
+CHUNK_OVERLAP=150                      # Overlap between chunks
+
+# Retrieval Thresholds
+SIMILARITY_THRESHOLD=0.5               # Minimum similarity score
+TOP_K_RESULTS=5                        # Return top 5 results per store
+
+# Optional: LLM Integration
+OPENAI_API_KEY=sk-...                  # Your OpenAI API key
+OPENAI_MODEL=gpt-4                     # Or gpt-3.5-turbo
+
+# Optional: Web Research
+TAVILY_API_KEY=...                     # Your Tavily API key
+
+# Guardrails Configuration
+GUARDRAILS_YAML=./ai/guardrails/rails.yml
+ENABLE_PII_REDACTION=true              # Always redact sensitive data
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Note:</strong> All features work without OpenAI/Tavily keys. System gracefully degrades to heuristic fallbacks while maintaining full functionality.
+                </div>
+            </section>
+
+            <!-- USAGE EXAMPLES SECTION -->
+            <section id="usage">
+                <h2 class="section-number-8">💻 Usage Examples</h2>
+
+                <div class="layer-section">
+                    <div class="layer-title">1️⃣ Standalone CLI Usage</div>
+                    <div class="code-block">
+# Run with demo data
+uv run python ai/pipeline.py
+
+# Analyze specific query
+uv run python ai/pipeline.py "login authentication failing"
+                    </div>
+                </div>
+
+                <div class="layer-section">
+                    <div class="layer-title">2️⃣ Using as Python Library</div>
+                    <div class="code-block">
+from ai.pipeline import TraceabilityPipeline
+
+# Create pipeline
+pipeline = TraceabilityPipeline()
+
+# Load and index data (one-time)
+docs = pipeline.ingest_data(
+    tickets_json="data/tickets.json",
+    testcases_xlsx="data/testcases.xlsx",
+    pdfs=[],
+    repo_path="./backend"
+)
+pipeline.index_documents(docs)
+
+# Analyze queries (reuses indexed vectors)
+result = pipeline.analyze("login error")
+print(result)
+                    </div>
+                </div>
+
+                <div class="layer-section">
+                    <div class="layer-title">3️⃣ Direct Layer Usage</div>
+                    <div class="code-block">
+# Use individual layers
+from ai.ingestion.sources import TicketIngestor
+from ai.transformation.transformer import DocumentTransformer
+from ai.embedding.embedder import get_embedding_service
+
+# 1. Ingest
+ingestor = TicketIngestor()
+raw = ingestor.load("data/tickets.json")
+
+# 2. Transform
+transformer = DocumentTransformer()
+canonical = transformer.transform_tickets(raw)
+
+# 3. Embed
+embeddings = get_embedding_service()
+vectors = embeddings.embed_texts([doc['content'] for doc in canonical])
+                    </div>
+                </div>
+
+                <div class="layer-section">
+                    <div class="layer-title">4️⃣ FastAPI Backend Integration</div>
+                    <div class="code-block">
+# In backend/app/services/langgraph_workflow.py
+from ai.pipeline import TraceabilityPipeline
+
+class TraceabilityWorkflow:
+    def __init__(self):
+        self.pipeline = TraceabilityPipeline()
+    
+    async def run(self, request_text):
+        # Validates input, searches, analyzes, validates output
+        return self.pipeline.analyze(request_text)
+                    </div>
+                </div>
+            </section>
+
+            <!-- LIBRARY SUMMARY SECTION -->
+            <section id="summary">
+                <h2 class="section-number-9">📦 Complete Library Summary</h2>
+
+                <div class="library-grid">
+                    <div class="library-card">
+                        <h3>sentence-transformers</h3>
+                        <div class="library-name">Layer: Embedding</div>
+                        <p>Converts text to 384-dimensional dense vectors using all-MiniLM-L6-v2 pre-trained model. Enables semantic similarity search across all documents.</p>
+                        <p><strong>Why?</strong> Fast, accurate, multilingual support</p>
+                    </div>
+
+                    <div class="library-card">
+                        <h3>faiss-cpu</h3>
+                        <div class="library-name">Layer: Vector Store</div>
+                        <p>Facebook AI Similarity Search. Fast approximate nearest neighbor search for millions of vectors. Primary backend for persistent storage.</p>
+                        <p><strong>Why?</strong> Blazing fast, low memory, standard in industry</p>
+                    </div>
+
+                    <div class="library-card">
+                        <h3>langchain-text-splitters</h3>
+                        <div class="library-name">Layer: Chunking</div>
+                        <p>Intelligent document chunking with RecursiveCharacterTextSplitter and TokenTextSplitter. Maintains semantic coherence within chunks.</p>
+                        <p><strong>Why?</strong> Better chunk quality than naive splitting</p>
+                    </div>
+
+                    <div class="library-card">
+                        <h3>pandas & openpyxl</h3>
+                        <div class="library-name">Layer: Ingestion</div>
+                        <p>Parse Excel spreadsheets with full support for complex formats. Handles test case metadata extraction and normalization.</p>
+                        <p><strong>Why?</strong> Industry standard for data manipulation</p>
+                    </div>
+
+                    <div class="library-card">
+                        <h3>pypdf & pymupdf</h3>
+                        <div class="library-name">Layer: Ingestion</div>
+                        <p>Dual PDF extraction methods. pypdf is simple and reliable; pymupdf (fitz) for advanced formatting. Fallback system for robustness.</p>
+                        <p><strong>Why?</strong> Coverage of all PDF types</p>
+                    </div>
+
+                    <div class="library-card">
+                        <h3>pydantic v2</h3>
+                        <div class="library-name">Layer: Guardrails</div>
+                        <p>Schema validation for all API contracts. Enforces data type correctness and validates output structure before returning to users.</p>
+                        <p><strong>Why?</strong> Type safety, excellent error messages</p>
+                    </div>
+
+                    <div class="library-card">
+                        <h3>openai</h3>
+                        <div class="library-name">Layer: Reasoning</div>
+                        <p>Optional GPT-4/GPT-3.5 integration for LLM-based synthesis, re-ranking, and analysis. System works perfectly without it.</p>
+                        <p><strong>Why?</strong> Best-in-class LLM performance</p>
+                    </div>
+
+                    <div class="library-card">
+                        <h3>tavily-python</h3>
+                        <div class="library-name">Layer: Research</div>
+                        <p>Web search integration for low-confidence queries. Supplements local knowledge with latest documentation and known issues.</p>
+                        <p><strong>Why?</strong> Real-time external information</p>
+                    </div>
+
+                    <div class="library-card">
+                        <h3>guardrails-ai</h3>
+                        <div class="library-name">Layer: Guardrails</div>
+                        <p>Optional YAML-based rule engine for advanced input/output validation. Enforces business logic and safety constraints.</p>
+                        <p><strong>Why?</strong> Declarative safety rules</p>
+                    </div>
+
+                    <div class="library-card">
+                        <h3>numpy</h3>
+                        <div class="library-name">Layer: Embedding/Retrieval</div>
+                        <p>Numerical computing library. Used for vector operations, similarity calculations, and efficient array manipulation.</p>
+                        <p><strong>Why?</strong> Performance, ubiquitous</p>
+                    </div>
+
+                    <div class="library-card">
+                        <h3>chromadb</h3>
+                        <div class="library-name">Layer: Vector Store</div>
+                        <p>Alternative to FAISS. Built-in metadata handling and SQLite persistence. Simpler API for smaller deployments.</p>
+                        <p><strong>Why?</strong> Good for prototyping</p>
+                    </div>
+
+                    <div class="library-card">
+                        <h3>regex</h3>
+                        <div class="library-name">Layer: Guardrails</div>
+                        <p>Pattern matching for injection detection and PII identification. Core security layer for input/output validation.</p>
+                        <p><strong>Why?</strong> Efficient pattern recognition</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUICK REFERENCE SECTION -->
+            <section>
+                <h2>📋 Quick Reference: Library to Layer Mapping</h2>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Library</th>
+                            <th>Layer(s)</th>
+                            <th>Purpose</th>
+                            <th>Alternative</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>sentence-transformers</strong></td>
+                            <td>Embedding</td>
+                            <td>Text → 384-dim vectors</td>
+                            <td>OpenAI embeddings (paid), LLaMA embeddings</td>
+                        </tr>
+                        <tr>
+                            <td><strong>faiss-cpu</strong></td>
+                            <td>Vector Store</td>
+                            <td>Fast similarity search</td>
+                            <td>chromadb, pinecone, weaviate</td>
+                        </tr>
+                        <tr>
+                            <td><strong>langchain-text-splitters</strong></td>
+                            <td>Chunking</td>
+                            <td>Intelligent document splitting</td>
+                            <td>LLamaIndex, semantic-router</td>
+                        </tr>
+                        <tr>
+                            <td><strong>pandas</strong></td>
+                            <td>Ingestion</td>
+                            <td>Data manipulation & Excel parsing</td>
+                            <td>polars, dask</td>
+                        </tr>
+                        <tr>
+                            <td><strong>pypdf / pymupdf</strong></td>
+                            <td>Ingestion</td>
+                            <td>PDF text extraction</td>
+                            <td>pdfplumber, pypdfium2</td>
+                        </tr>
+                        <tr>
+                            <td><strong>pydantic</strong></td>
+                            <td>Guardrails</td>
+                            <td>Schema validation</td>
+                            <td>marshmallow, attrs</td>
+                        </tr>
+                        <tr>
+                            <td><strong>openai</strong></td>
+                            <td>Reasoning</td>
+                            <td>LLM synthesis (optional)</td>
+                            <td>anthropic, cohere, together</td>
+                        </tr>
+                        <tr>
+                            <td><strong>tavily-python</strong></td>
+                            <td>Research</td>
+                            <td>Web search integration</td>
+                            <td>google-search-api, duckduckgo</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- INFO CARDS -->
+            <section>
+                <h2>💡 Key Insights</h2>
+
+                <div class="library-grid">
+                    <div class="library-card" style="border-left: 5px solid #667eea;">
+                        <h3>🎯 Why All-MiniLM-L6-v2?</h3>
+                        <p>384 dimensions provides excellent balance between:</p>
+                        <ul style="margin-left: 15px; margin-top: 10px;">
+                            <li>✓ Speed (6 layers, lightweight)</li>
+                            <li>✓ Accuracy (competitive performance)</li>
+                            <li>✓ Size (~90MB model)</li>
+                            <li>✓ Multilingual (44 languages)</li>
+                        </ul>
+                    </div>
+
+                    <div class="library-card" style="border-left: 5px solid #667eea;">
+                        <h3>🔄 Graceful Degradation</h3>
+                        <p>System works perfectly at every level:</p>
+                        <ul style="margin-left: 15px; margin-top: 10px;">
+                            <li>✓ No LLM → heuristic analysis</li>
+                            <li>✓ No web API → local only</li>
+                            <li>✓ No langchain → fallback chunking</li>
+                            <li>✓ No guardrails-ai → regex validation</li>
+                        </ul>
+                    </div>
+
+                    <div class="library-card" style="border-left: 5px solid #667eea;">
+                        <h3>🛡️ Security First</h3>
+                        <p>PII protection at multiple levels:</p>
+                        <ul style="margin-left: 15px; margin-top: 10px;">
+                            <li>✓ Input: Alert on sensitive data</li>
+                            <li>✓ Processing: Isolated computation</li>
+                            <li>✓ Output: Automatic redaction</li>
+                            <li>✓ GDPR: Compliance ready</li>
+                        </ul>
+                    </div>
+
+                    <div class="library-card" style="border-left: 5px solid #667eea;">
+                        <h3>📊 Performance Characteristics</h3>
+                        <p>Expected performance metrics:</p>
+                        <ul style="margin-left: 15px; margin-top: 10px;">
+                            <li>✓ Embedding: ~500 texts/sec</li>
+                            <li>✓ Search: O(n) but <100ms for millions</li>
+                            <li>✓ LLM: 2-5s per query (optional)</li>
+                            <li>✓ Total: <1s without LLM</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p><strong>AI Traceability Matrix Architecture Guide</strong></p>
+            <p>Complete system with 10 independent layers, 15+ specialized libraries, and comprehensive safety guardrails.</p>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #999;">
+                Generated: 2024 | For production use, ensure all optional keys (OPENAI_API_KEY, TAVILY_API_KEY) are properly configured in .env
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Mermaid
+        mermaid.contentLoaderMarker = "marker";
+        mermaid.run();
+        
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
